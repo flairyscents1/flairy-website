@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Flairy Scents Admin</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<style>
+:root{--bg:#f6f0e4;--card:#fffdf8;--ink:#2a2018;--mute:#6b5d4d;--line:#dccfb6;--gold:#8d5f1c;--dark:#15110d;--red:#a3243b;--green:#3d7016}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);font-weight:500}
+.btn:hover{border-color:var(--gold)}
+.btn.main{background:var(--dark);color:#f3d79b;border-color:var(--dark)}
+.btn.wa{background:#1b7f45;color:#fff;border-color:#1b7f45}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--dark)}
+#login form{width:min(380px,100%);background:var(--card);border-radius:18px;padding:32px 28px;display:grid;gap:16px}
+#login h1{font-size:23px}
+#login label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
+#login input,.tools input,.tools select{min-height:46px;padding:0 14px;border:1px solid #b9a988;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.err{color:var(--red);font-size:15px}.err:empty{display:none}
+/* app */
+header{background:var(--dark);color:#f4efe6;padding:12px clamp(14px,4vw,36px);display:flex;align-items:center;gap:14px}
+header img{height:42px}header b{flex:1;font-weight:500}
+header .btn{background:none;color:#f4efe6;border-color:#5a4c39}
+main{max-width:1120px;margin:0 auto;padding:22px clamp(14px,4vw,36px) 60px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 40px;margin-bottom:22px}
+.stats div{min-width:120px}.stats b{display:block;font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}.stats span{color:var(--mute);font-size:15px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs button{border:0;background:none;padding:12px 16px;min-height:46px;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--gold)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.tools input{flex:1 1 220px;width:auto}.tools select{width:auto}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px;display:grid;grid-template-columns:1.2fr 1.2fr auto;gap:12px 28px}
+.item.new{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.item h2{font-size:17px;font-weight:600;overflow-wrap:anywhere}
+.item p{overflow-wrap:anywhere}.mute{color:var(--mute);font-size:15px}
+.item ul{list-style:none}.item li{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
+.item li.t{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-weight:600}
+.act{display:grid;gap:8px;align-content:start;min-width:170px}
+.act select{min-height:44px;border:1px solid #b9a988;border-radius:10px;background:#fff;padding:0 10px}
+.rev{grid-template-columns:1fr auto}.stars{color:var(--gold);letter-spacing:.1em}
+.off{opacity:.65}
+.empty{text-align:center;color:var(--mute);padding:60px 20px;border:1px dashed var(--line);border-radius:14px}
+#msg{min-height:24px;color:var(--mute);font-size:15px;margin-bottom:10px}#msg.bad{color:var(--red)}
+@media(max-width:760px){.item{grid-template-columns:1fr}.act{grid-template-columns:1fr 1fr;min-width:0}.rev .act{grid-template-columns:1fr}header b{font-size:0}.stats div{min-width:40%}}
+</style>
+</head>
+<body>
+<section id="login" hidden><form id="loginForm">
+  <h1>Flairy Scents Admin</h1>
+  <label>Email<input id="em" type="email" autocomplete="username" required></label>
+  <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+  <p class="err" id="loginErr" role="alert"></p>
+  <button class="btn main">Log in</button>
+</form></section>
+
+<section id="app" hidden>
+  <header><img src="img/logo.png" alt="Flairy Scents"><b>Admin</b><button class="btn" id="out">Log out</button></header>
+  <main>
+    <div class="stats"><div><b id="sNew">0</b><span>New orders</span></div><div><b id="sToday">0</b><span>Orders today</span></div><div><b id="sMonth">Rs 0</b><span>Orders this month, without cancelled</span></div><div><b id="sRate">-</b><span id="sRateT">Average rating</span></div></div>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="orders" aria-selected="true">Orders</button><button role="tab" data-tab="reviews" aria-selected="false">Feedback</button></div>
+    <p id="msg" role="status"></p>
+    <div id="orders">
+      <div class="tools"><input id="q" type="search" placeholder="Search name, number, city or order number" aria-label="Search orders"><select id="fs" aria-label="Status"></select><button class="btn" id="csv">Download for Excel</button></div>
+      <div id="oList"></div>
+    </div>
+    <div id="reviews" hidden><div id="rList"></div></div>
+  </main>
+</section>
+
+<script>
+const URL_='https://nnaorwmceyqjeayznqtt.supabase.co',KEY='sb_publishable_s_-i3q-_rRatVXWfv0OOZw_dyskrZPe';
+const STATUS={new:'New',confirmed:'Confirmed',sent:'Sent',delivered:'Delivered',cancelled:'Cancelled'};
+const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rs=n=>'Rs '+Number(n).toLocaleString('en-PK');
+const TZ='Asia/Karachi',day=d=>new Date(d).toLocaleDateString('en-CA',{timeZone:TZ}),when=d=>new Date(d).toLocaleString('en-GB',{timeZone:TZ,day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
+let ses=null,orders=[],reviews=[],timer=null;
+const store=s=>{ses=s;try{s?localStorage.setItem('flairy-admin',JSON.stringify(s)):localStorage.removeItem('flairy-admin')}catch(e){}};
+try{ses=JSON.parse(localStorage.getItem('flairy-admin'))}catch(e){}
+
+async function auth(type,body){
+  const x=await fetch(URL_+'/auth/v1/token?grant_type='+type,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d=await x.json().catch(()=>({}));
+  if(!x.ok)throw Object.assign(new Error(d.msg||d.error_description||'login'),{code:x.status});
+  store({t:d.access_token,r:d.refresh_token,exp:Date.now()+(d.expires_in-60)*1000,email:d.user&&d.user.email});
+}
+let renewing=null;
+async function token(){
+  if(Date.now()>ses.exp){renewing=renewing||auth('refresh_token',{refresh_token:ses.r}).finally(()=>renewing=null);
+    try{await renewing}catch(e){if(e.code)logout('Please log in again.');throw e}}
+  return ses.t;
+}
+async function api(path,opt={}){
+  const t=await token();
+  const x=await fetch(URL_+'/rest/v1/'+path,{...opt,cache:'no-store',headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json',...opt.headers}});
+  if(x.status===401){logout('Please log in again.');throw new Error('401')}
+  if(!x.ok)throw new Error(x.status);
+  return x.json();
+}
+function logout(m=''){store(null);clearInterval(timer);orders=[];reviews=[];$('#app').hidden=true;$('#login').hidden=false;$('#loginErr').textContent=m;$('#pw').value='';$('#oList').innerHTML=$('#rList').innerHTML=''}
+function say(m,bad){$('#msg').textContent=m;$('#msg').className=bad?'bad':''}
+
+async function load(){
+  try{
+    const [o,r]=await Promise.all([api('orders?select=*&order=created_at.desc&limit=1000'),api('feedback?select=*&order=created_at.desc&limit=1000')]);
+    orders=o;reviews=r;draw();say('Updated '+new Date().toLocaleTimeString('en-GB',{timeZone:TZ,hour:'numeric',minute:'2-digit',hour12:true})+'. New orders appear by themselves.');
+  }catch(e){if(ses)say('Could not load. Check your internet, it will try again by itself.',true)}
+}
+function start(){$('#login').hidden=true;$('#app').hidden=false;load();clearInterval(timer);timer=setInterval(()=>{if(!document.hidden&&!(document.activeElement&&document.activeElement.matches('.act select')))load()},30000)}
+const shown=()=>{const q=$('#q').value.trim().toLowerCase(),f=$('#fs').value;return orders.filter(o=>(!f||o.status===f)&&(!q||[o.name,o.phone,o.city,o.order_no,o.address].join(' ').toLowerCase().includes(q)))};
+const waNo=p=>{let d=p.replace(/\D/g,'').replace(/^00/,'');return /^0/.test(d)?'92'+d.slice(1):d};
+function draw(){
+  const today=day(Date.now()),n=orders.filter(o=>o.status==='new').length;
+  $('#sNew').textContent=n;document.title=(n?`(${n}) `:'')+'Flairy Scents Admin';
+  $('#sToday').textContent=orders.filter(o=>day(o.created_at)===today).length;
+  $('#sMonth').textContent=rs(orders.filter(o=>o.status!=='cancelled'&&day(o.created_at).slice(0,7)===today.slice(0,7)).reduce((s,o)=>s+o.total,0));
+  $('#sRate').textContent=reviews.length?(reviews.reduce((s,r)=>s+r.stars,0)/reviews.length).toFixed(1):'-';
+  $('#sRateT').textContent=`Average rating, ${reviews.length} ${reviews.length===1?'review':'reviews'}`;
+  const l=shown();
+  $('#oList').innerHTML=l.length?l.map(o=>{const items=Array.isArray(o.items)?o.items:[];return `<article class="item ${o.status==='new'?'new':''}"><div><h2>${esc(o.name)}</h2><p>${esc(o.phone)}</p><p>${esc(o.address)}, ${esc(o.city)}</p>${o.note?`<p>Note: ${esc(o.note)}</p>`:''}<p class="mute">${esc(o.order_no)}, ${when(o.created_at)}</p></div>
+    <ul>${items.map(i=>`<li><span>${esc(i.name)} x ${esc(i.qty)}</span><span>${rs(i.qty*i.price)}</span></li>`).join('')}<li class="t"><span>Total</span><span>${rs(o.total)}</span></li></ul>
+    <div class="act"><select data-id="${o.id}" aria-label="Order status">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${k===o.status?'selected':''}>${v}</option>`).join('')}</select><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${waNo(o.phone)}?text=${encodeURIComponent(`Hello ${o.name}, this is Flairy Scents about your order ${o.order_no}.`)}">WhatsApp</a></div></article>`}).join('')
+    :`<div class="empty">${orders.length?'No order matches your search.':'No orders yet. The first one will appear here.'}</div>`;
+  $('#rList').innerHTML=reviews.length?reviews.map(r=>`<article class="item rev ${r.hidden?'off':''}"><div><p class="stars" aria-label="${r.stars} out of 5">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</p><p>${esc(r.message)}</p><p class="mute">${[r.name,r.city,r.perfume].filter(Boolean).map(esc).join(', ')}. ${when(r.created_at)}${r.hidden?'. Hidden from website':''}</p></div><div class="act"><button class="btn" data-rev="${r.id}">${r.hidden?'Show on website':'Hide from website'}</button></div></article>`).join('')
+    :'<div class="empty">No feedback yet.</div>';
+}
+async function change(table,id,body){
+  try{const d=await api(`${table}?id=eq.${id}`,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(body)});
+    if(!d.length)throw 0;Object.assign((table==='orders'?orders:reviews).find(x=>x.id===id),d[0]);draw();say('Saved.')}
+  catch(e){if(ses){draw();say('Not saved. Please try again.',true)}}
+}
+$('#oList').addEventListener('change',e=>{if(e.target.dataset.id)change('orders',+e.target.dataset.id,{status:e.target.value})});
+$('#rList').addEventListener('click',e=>{const b=e.target.closest('[data-rev]');if(b){const r=reviews.find(x=>x.id===+b.dataset.rev);change('feedback',r.id,{hidden:!r.hidden})}});
+$('#fs').innerHTML='<option value="">All orders</option>'+Object.entries(STATUS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('#q').oninput=$('#fs').onchange=draw;
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>document.querySelectorAll('[data-tab]').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$('#'+x.dataset.tab).hidden=!on}));
+$('#csv').onclick=()=>{
+  const c=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  const rows=[['Order number','Date','Name','WhatsApp','City','Address','Perfumes','Total','Status','Note'],...shown().map(o=>[o.order_no,when(o.created_at),o.name,o.phone,o.city,o.address,(Array.isArray(o.items)?o.items:[]).map(i=>`${i.name} x ${i.qty}`).join(', '),o.total,STATUS[o.status],o.note])];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(c).join(',')).join('\r\n')],{type:'text/csv'}));a.download='flairy-orders.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+$('#out').onclick=()=>{const t=ses&&ses.t;logout();if(t)fetch(URL_+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+t}}).catch(()=>{})};
+$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();$('#loginErr').textContent='';const b=e.target.querySelector('button');b.disabled=true;
+  try{await auth('password',{email:$('#em').value.trim(),password:$('#pw').value});$('#pw').value='';start()}
+  catch(x){$('#loginErr').textContent=x.code?(x.code===429?'Too many tries. Please wait a few minutes.':'The email or password is not correct.'):'Could not connect. Check your internet.'}
+  b.disabled=false});
+ses?start():logout();
+</script>
+</body>
+</html>
