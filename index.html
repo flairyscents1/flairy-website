@@ -126,16 +126,16 @@ section.block{position:relative;padding:clamp(80px,12vw,160px) clamp(16px,5vw,64
 
 /* collection */
 #collection{background:radial-gradient(ellipse at 50% 0%,rgba(216,178,106,.09),transparent 60%),var(--bg)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(18px,2.4vw,34px);max-width:1320px;margin:0 auto;perspective:1400px}
-.card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);border-radius:22px;overflow:hidden;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1), border-color .4s, box-shadow .5s}
-.card:hover{border-color:var(--line);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(216,178,106,.15)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(18px,2.4vw,34px);max-width:1320px;margin:0 auto}
+.card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);border-radius:22px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1), border-color .4s, box-shadow .5s}
+.card.in:hover{transform:translateY(-6px);border-color:var(--line);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(216,178,106,.15)}
 .card .ph{position:relative;aspect-ratio:4/4.6;overflow:hidden;cursor:zoom-in;background:#000}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .card:hover .ph img{transform:scale(1.07)}
 .card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,6,10,.85))}
 .badge{position:absolute;top:16px;left:16px;z-index:2;background:#9b1c31;color:#fff;font-size:11px;font-weight:600;letter-spacing:.15em;padding:7px 12px;border-radius:30px;text-transform:uppercase}
 .badge.g{left:auto;right:16px;background:rgba(0,0,0,.6);border:1px solid var(--line);color:var(--gold2);backdrop-filter:blur(6px)}
-.card .info{padding:22px 24px 26px;transform:translateZ(40px)}
+.card .info{padding:22px 24px 26px}
 .card .type{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
 .card h3{font-family:'Cinzel',serif;font-weight:600;font-size:26px;letter-spacing:.04em;margin:6px 0 8px}
 .card .desc{color:var(--mute);font-size:14.5px;line-height:1.6;min-height:46px}
@@ -266,6 +266,43 @@ footer small{color:#6d665d;font-size:12px;letter-spacing:.2em;text-transform:upp
 .fields input:focus,.fields textarea:focus{outline:none;border-color:var(--gold)}
 .drawer .btn{width:100%}
 
+.ci small{display:block}
+.drawer footer{flex:none}
+.drawer .items{min-height:0;scrollbar-width:thin;scrollbar-color:#4a4032 transparent}
+.modal .box{scrollbar-width:thin;scrollbar-color:#4a4032 transparent}
+.drawer .keep{display:block;width:100%;text-align:center;margin-top:14px;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:4px}
+.ship{font-size:13px;color:var(--mute);margin:10px 0 16px;line-height:1.5}
+
+/* checkout form */
+#co .box{width:min(940px,100%)}
+.co{display:grid;grid-template-columns:1fr 1.1fr}
+.co[hidden],.co-done[hidden]{display:none}
+.co-sum{padding:38px 30px;background:rgba(0,0,0,.35);border-right:1px solid rgba(255,255,255,.08)}
+.co-form{padding:38px 32px;display:grid;gap:14px;align-content:start}
+.co h3,.co-done h3{font-family:'Cinzel',serif;font-size:23px;font-weight:600;letter-spacing:.03em}
+.co-sum h3{margin-bottom:14px}
+.co-one{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.co-one img{width:104px;height:120px;object-fit:cover;border-radius:14px;background:#000}
+.co-one h5{font-family:'Cinzel',serif;font-size:16px;font-weight:600}
+.co-one small{display:block;color:var(--mute);font-size:13px;margin:2px 0 10px}
+.co-one .ln{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.co-one .ln b{color:var(--gold2);font-weight:500;white-space:nowrap}
+.co-one .qty button{width:34px;height:34px;font-size:16px}.co-one .qty span{min-width:26px}
+.co-tot{margin-top:16px}
+.co-form label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.co-form input,.co-form textarea{width:100%;background:#141118;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px;color:var(--ink);font:inherit;font-size:16px;resize:vertical}
+.co-form input:focus,.co-form textarea:focus{outline:none;border-color:var(--gold)}
+.co-form .bad{border-color:#e0596d}
+.co-form .err{color:#ff93a2;font-size:13px}.co-form .err:empty{display:none}
+.co-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.co-form .btn{width:100%;margin-top:4px;letter-spacing:.14em}
+.co-help{font-size:13.5px;color:var(--mute);text-align:center;line-height:1.6}
+.co-help a{color:var(--gold2);white-space:nowrap}
+.co-done{padding:64px 32px;text-align:center}
+.co-done svg.tick{width:64px;height:64px;color:var(--green);margin:0 auto 18px;display:block}
+.co-done p{color:var(--mute);line-height:1.7;max-width:440px;margin:12px auto 0}
+@media (max-width:860px){.co{grid-template-columns:1fr}.co-sum{padding:26px 20px 18px;border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}.co-form{padding:24px 20px 28px}.co-one{grid-template-columns:84px 1fr}.co-one img{width:84px;height:96px}}
+
 /* cursor glow */
 .glow{position:fixed;left:0;top:0;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(216,178,106,.07),transparent 65%);translate:-50% -50%}
 
@@ -328,7 +365,7 @@ footer small{color:#6d665d;font-size:12px;letter-spacing:.2em;text-transform:upp
 .pcard .pr{font-size:13px;margin:3px 0 7px}.pcard .pr b{color:var(--gold2);font-weight:600}.pcard .pr s{color:#8a8277;margin-left:6px}
 .pcard .ac{display:flex;gap:6px}
 .pcard .ac button,.pcard .ac a{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border-radius:20px;border:1px solid var(--line);font-weight:500}
-.pcard .ac a{background:#25d366;color:#04210f;border-color:#25d366}
+.pcard .ac .buy{background:var(--gold2);color:#1a1206;border-color:var(--gold2)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
 .chips button{font-size:12.5px;padding:7px 12px;border-radius:20px;border:1px solid var(--line);color:var(--gold2);background:rgba(216,178,106,.06);transition:background .2s}
 .chips button:hover{background:rgba(216,178,106,.16)}
@@ -673,7 +710,7 @@ nav ul a{white-space:nowrap}
     <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="3"/><path d="M12 2c1.5 3 1.5 4.5 0 7M12 15c1.5 3 1.5 4.5 0 7M2 12c3-1.5 4.5-1.5 7 0M15 12c3-1.5 4.5-1.5 7 0"/></svg></div><h4>Long Lasting</h4><p>Extrait de Parfum concentration that stays with you from morning to night.</p></div>
     <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3h12l3 6-9 12L3 9l3-6Z"/><path d="M3 9h18M9 3l3 18M15 3l-3 18"/></svg></div><h4>Premium Quality</h4><p>Carefully blended notes in elegant glass, finished with signature packaging.</p></div>
     <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1Zm0 0c2-4 6-4 6-1s-6 1-6 1Z"/></svg></div><h4>Gift Ready</h4><p>Every bottle arrives in its Flairy tube — a gift that looks as good as it smells.</p></div>
-    <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg></div><h4>Order on WhatsApp</h4><p>No accounts, no forms. Tap, send your order, and we take care of the rest.</p></div>
+    <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg></div><h4>Order on WhatsApp</h4><p>No account needed. Fill in one short form, send your order, and we take care of the rest.</p></div>
   </div>
 </section>
 
@@ -708,8 +745,8 @@ nav ul a{white-space:nowrap}
     <div class="fb-two"><label>Your name<input type="text" id="fbName" autocomplete="name" maxlength="40"></label><label>City<input type="text" id="fbCity" autocomplete="address-level2" maxlength="40"></label></div>
     <label>Which perfume?<select id="fbProd"></select></label>
     <label>Your feedback<textarea id="fbText" rows="4" maxlength="500"></textarea></label>
-    <button class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Send Feedback</button>
-    <div class="fb-note" id="fbNote" role="status">Your feedback opens in WhatsApp. Just press send.</div>
+    <button class="btn btn-gold">Post Review</button>
+    <div class="fb-note" id="fbNote" role="status">Your review will appear on this page.</div>
   </form>
   </div>
 </section>
@@ -721,8 +758,8 @@ nav ul a{white-space:nowrap}
     <h2>Three taps to <em>your scent</em></h2>
   </div>
   <div class="steps">
-    <div class="step reveal"><h4>Choose your fragrance</h4><p>Add one or more perfumes to your cart — or tap "Buy on WhatsApp" on any bottle.</p></div>
-    <div class="step reveal"><h4>Send on WhatsApp</h4><p>Your order message is written for you automatically. Just press send.</p></div>
+    <div class="step reveal"><h4>Choose your fragrance</h4><p>Add one or more perfumes to your cart — or tap "Buy Now" on any bottle.</p></div>
+    <div class="step reveal"><h4>Fill in your details</h4><p>Add your name, WhatsApp number and address. Your order opens in WhatsApp, ready to send.</p></div>
     <div class="step reveal"><h4>We confirm &amp; deliver</h4><p>We reply on WhatsApp to confirm your order and delivery details.</p></div>
   </div>
   <div class="cta-row" style="margin-top:50px">
@@ -783,8 +820,45 @@ nav ul a{white-space:nowrap}
           <div class="qty"><button id="qvMinus">−</button><span id="qvQty">1</span><button id="qvPlus">+</button></div>
           <button class="btn btn-gold" id="qvAdd" style="flex:1">Add to Cart</button>
         </div>
-        <a class="btn btn-wa" id="qvWa" target="_blank" rel="noopener" style="width:100%"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Buy on WhatsApp</a>
+        <button class="btn btn-ghost" id="qvBuy" style="width:100%">Buy Now</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- checkout form -->
+<div class="modal" id="co" role="dialog" aria-label="Checkout">
+  <div class="box">
+    <button class="close" data-close aria-label="Close">×</button>
+    <div class="co" id="coMain">
+      <div class="co-sum">
+        <h3>Your Order</h3>
+        <div id="coItems"></div>
+        <div class="co-tot">
+          <div class="sumrow"><span>Regular price</span><s id="coReg"></s></div>
+          <div class="sumrow"><span>December savings</span><span class="save" id="coSave"></span></div>
+          <div class="sumrow tot"><span>Total</span><b id="coTot"></b></div>
+          <p class="ship">Delivery charges are confirmed on WhatsApp.</p>
+        </div>
+      </div>
+      <form class="co-form" id="coForm" novalidate>
+        <h3>Delivery Details</h3>
+        <label>Full name<input id="cName" autocomplete="name" maxlength="60"><span class="err" role="alert"></span></label>
+        <div class="co-two">
+          <label>WhatsApp number<input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 1234567" maxlength="20"><span class="err" role="alert"></span></label>
+          <label>City<input id="cCity" autocomplete="address-level2" maxlength="40"><span class="err" role="alert"></span></label>
+        </div>
+        <label>Complete address<textarea id="cAddr" rows="2" autocomplete="street-address" placeholder="House, street, area" maxlength="250"></textarea><span class="err" role="alert"></span></label>
+        <label>Note (optional)<input id="cNote" maxlength="200"></label>
+        <button class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Place Order on WhatsApp</button>
+        <p class="co-help">We use your details only for your order.<br>Questions? WhatsApp us: <a class="wa-general wa-num" target="_blank" rel="noopener"></a></p>
+      </form>
+    </div>
+    <div class="co-done" id="coDone" hidden>
+      <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.500 12.300 3 3 6-6.500"/></svg>
+      <h3>One last step</h3>
+      <p>Your order is written in WhatsApp. Press <b>Send</b> there, and we will reply to confirm it.</p>
+      <div class="cta-row"><a class="btn btn-wa" id="coAgain" target="_blank" rel="noopener">Open WhatsApp</a><button class="btn btn-ghost" data-close>Back to Shop</button></div>
     </div>
   </div>
 </div>
@@ -798,12 +872,9 @@ nav ul a{white-space:nowrap}
     <div class="sumrow"><span>Regular price</span><s id="sumReg"></s></div>
     <div class="sumrow"><span>December savings</span><span class="save" id="sumSave"></span></div>
     <div class="sumrow tot"><span>Total</span><b id="sumTot"></b></div>
-    <div class="fields">
-      <input id="fName" placeholder="Your name (optional)">
-      <input id="fCity" placeholder="City (optional)">
-      <textarea id="fAddr" rows="2" placeholder="Delivery address (optional)"></textarea>
-    </div>
-    <a class="btn btn-wa" id="checkout" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Order on WhatsApp</a>
+    <p class="ship">Home delivery. We confirm the delivery charges on WhatsApp.</p>
+    <button class="btn btn-gold" id="checkout">Checkout</button>
+    <button class="keep" id="keepShop">Continue shopping</button>
   </footer>
 </aside>
 
@@ -815,8 +886,8 @@ nav ul a{white-space:nowrap}
 /* ===================== EDIT HERE ===================== */
 const CONFIG = {
   whatsapp: '923435889433',          // WhatsApp number in international format, no + or spaces
-  /* Live feedback database. Until these two are filled in, feedback is sent to WhatsApp. */
-  dbUrl: '', dbKey: '',
+  /* Live feedback database (Supabase). This key is the public one, made to be used in websites. */
+  dbUrl: 'https://nnaorwmceyqjeayznqtt.supabase.co', dbKey: 'sb_publishable_s_-i3q-_rRatVXWfv0OOZw_dyskrZPe',
   /* Optional: a short video for the phone home screen, for example 'img/hero.mp4' */
   heroVideo: '',
   saleEnds: '2026-12-31T23:59:59+05:00'
@@ -857,11 +928,11 @@ const isLive = /^https?:$/.test(location.protocol);
 const absUrl = u => { try { return new URL(u, location.href).href } catch(e){ return u } };
 /* WhatsApp order message */
 function orderMsg(lines, info={}){
-  let t='Hello Flairy Scents,\n\nI would like to place an order.\n\n*Order details*\n',total=0,saved=0;
+  let t='Hello Flairy Scents,\n\nI would like to place an order.\n\n'+(info.no?`*Order number:* ${info.no}\n\n`:'')+'*Order details*\n',total=0,saved=0;
   lines.forEach(([p,q],i)=>{const sum=q*p.price;total+=sum;saved+=q*(p.old-p.price);
     t+=`${i+1}. *${p.name}* (${p.type.replace(' · ',', ')})\n    Quantity: ${q}\n    Price: ${q>1?`${q} x ${fmt(p.price)} = `:''}${fmt(sum)}\n`;
     if(isLive)t+=`    Photo: ${absUrl(p.img)}\n`;});
-  t+=`\n*Total: ${fmt(total)}*\nDecember Sale saving: ${fmt(saved)}\n\n*Delivery details*\nName: ${info.name||''}\nCity: ${info.city||''}\nAddress: ${info.addr||''}\n\n`;
+  t+=`\n*Total: ${fmt(total)}*\nDecember Sale saving: ${fmt(saved)}\n\n*Delivery details*\nName: ${info.name||''}\nWhatsApp: ${info.phone||''}\nCity: ${info.city||''}\nAddress: ${info.addr||''}\n${info.note?`Note: ${info.note}\n`:''}\n`;
   return t+'Please confirm my order and let me know the delivery charges and expected delivery time.\n\nThank you.';
 }
 const ASK_MSG='Hello Flairy Scents,\n\nI would like to know more about your perfumes, the December Sale prices and home delivery. Please share the details.\n\nThank you.';
@@ -871,7 +942,7 @@ const ASK_MSG='Hello Flairy Scents,\n\nI would like to know more about your perf
 $('#ribbonTrack').innerHTML=msg+msg+msg+msg;})();
 $('#yr').textContent=new Date().getFullYear();
 document.querySelectorAll('.wa-general').forEach(a=>a.href=waLink(ASK_MSG));
-$('#waText').textContent='+'+CONFIG.whatsapp.replace(/^(\d{2})(\d{3})(\d+)/,'$1 $2 $3');
+document.querySelectorAll('#waText,.wa-num').forEach(e=>e.textContent='+'+CONFIG.whatsapp.replace(/^(\d{2})(\d{3})(\d+)/,'$1 $2 $3'));
 
 /* ---------- products ---------- */
 const grid=$('#grid');
@@ -881,12 +952,8 @@ PRODUCTS.forEach(p=>{
   <div class="info"><div class="type">${p.type}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div>
   <div class="price"><b>${fmt(p.price)}</b><s>${fmt(p.old)}</s><small>Save ${fmt(p.old-p.price)}</small></div>
   <div class="acts"><button class="btn btn-ghost" data-add="${p.id}">Add to Cart</button>
-  <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(orderMsg([[p,1]]))}">Buy Now</a></div></div>`;
+  <button class="btn btn-gold" data-buy="${p.id}">Buy Now</button></div></div>`;
   el.dataset.type=p.type;grid.appendChild(el);
-  if(!isMobile){
-    el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-6px)`});
-    el.addEventListener('mouseleave',()=>el.style.transform='');
-  }
 });
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
@@ -895,7 +962,7 @@ const strip=$('#strip');
 LOOKBOOK.forEach(([src,cap])=>{const f=document.createElement('figure');f.innerHTML=`<img src="${src}" alt="${cap}" loading="lazy" decoding="async"><figcaption>${cap}</figcaption>`;strip.appendChild(f)});
 
 /* ---------- cart ---------- */
-let cart={};
+let cart={},shopping=false;
 try{cart=JSON.parse(localStorage.getItem('flairy-cart')||'{}')||{}}catch(e){cart={}}
 const save=()=>{try{localStorage.setItem('flairy-cart',JSON.stringify(cart))}catch(e){}};
 const byId=id=>PRODUCTS.find(p=>p.id===id);
@@ -914,32 +981,80 @@ function renderCart(){
   $('#sumReg').textContent=fmt(reg);
   $('#sumSave').textContent='− '+fmt(reg-tot);
   $('#sumTot').textContent=fmt(tot);
-  updateCheckout();
 }
-function updateCheckout(){
-  const ids=Object.keys(cart).filter(k=>cart[k]>0&&byId(k));let total=0;
-  const t=orderMsg(ids.map(k=>[byId(k),cart[k]]),{name:$('#fName').value.trim(),city:$('#fCity').value.trim(),addr:$('#fAddr').value.trim()});
-  $('#checkout').href=waLink(t);
-}
-['#fName','#fCity','#fAddr'].forEach(s=>$(s).addEventListener('input',updateCheckout));
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-add],[data-inc],[data-dec],[data-rm],[data-qv]');if(!t)return;
-  if(t.dataset.add)addToCart(t.dataset.add);
+  const t=e.target.closest('[data-add],[data-inc],[data-dec],[data-rm],[data-qv],[data-buy],[data-coq]');if(!t)return;
+  if(t.dataset.add){addToCart(t.dataset.add);if(innerWidth<860)closeBot();openCart()}
+  if(t.dataset.buy){if(innerWidth<860)closeBot();openCheckout([[t.dataset.buy,1]],false)}
+  if(t.dataset.coq){const [id,d]=t.dataset.coq.split('|');changeCo(id,+d)}
   if(t.dataset.inc){cart[t.dataset.inc]++;save();renderCart()}
   if(t.dataset.dec){cart[t.dataset.dec]--;if(cart[t.dataset.dec]<=0)delete cart[t.dataset.dec];save();renderCart()}
   if(t.dataset.rm){delete cart[t.dataset.rm];save();renderCart()}
   if(t.dataset.qv){openQV(t.dataset.qv);if(innerWidth<860)closeBot()}
 });
-const openCart=()=>{$('#drawer').classList.add('open');$('#drawerBg').classList.add('open')};
+const openCart=()=>{shopping=true;$('#drawer').classList.add('open');$('#drawerBg').classList.add('open')};
 const closeCart=()=>{$('#drawer').classList.remove('open');$('#drawerBg').classList.remove('open')};
-$('#openCart').onclick=openCart;$('#closeCart').onclick=closeCart;$('#drawerBg').onclick=closeCart;
+$('#openCart').onclick=openCart;$('#closeCart').onclick=closeCart;$('#drawerBg').onclick=closeCart;$('#keepShop').onclick=closeCart;
 renderCart();
+
+/* ---------- checkout form ---------- */
+let coLines=[],coFromCart=false;
+const CF={name:'#cName',phone:'#cPhone',city:'#cCity',addr:'#cAddr',note:'#cNote'};
+try{const i=JSON.parse(localStorage.getItem('flairy-info')||'{}')||{};for(const k in CF)if(k!=='note'&&i[k])$(CF[k]).value=i[k]}catch(e){}
+function openCheckout(lines,fromCart){
+  if(!lines.length)return;
+  shopping=true;
+  coLines=lines;coFromCart=fromCart;closeCart();
+  document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));
+  $('#coMain').hidden=false;$('#coDone').hidden=true;renderCo();$('#co').classList.add('open');$('#co .box').scrollTop=0;
+}
+function renderCo(){
+  $('#coItems').innerHTML=coLines.map(([id,q])=>{const p=byId(id);return `<div class="co-one"><img src="${p.img}" alt="${p.name}"><div><h5>${p.name}</h5><small>${p.type}</small><div class="ln"><div class="qty"><button type="button" data-coq="${id}|-1" aria-label="Less">−</button><span>${q}</span><button type="button" data-coq="${id}|1" aria-label="More">+</button></div><b>${fmt(q*p.price)}</b></div></div></div>`}).join('');
+  const reg=coLines.reduce((s,[id,q])=>s+q*byId(id).old,0),tot=coLines.reduce((s,[id,q])=>s+q*byId(id).price,0);
+  $('#coReg').textContent=fmt(reg);$('#coSave').textContent='− '+fmt(reg-tot);$('#coTot').textContent=fmt(tot);
+}
+function changeCo(id,d){
+  const l=coLines.find(x=>x[0]===id);if(!l)return;
+  if(l[1]+d<1){if(coLines.length===1)return;coLines=coLines.filter(x=>x!==l)}else l[1]+=d;
+  if(coFromCart){cart=Object.fromEntries(coLines);save();renderCart()}
+  renderCo();
+}
+$('#checkout').onclick=()=>openCheckout(Object.keys(cart).filter(k=>cart[k]>0&&byId(k)).map(k=>[k,cart[k]]),true);
+/* 0300 1234567, +92 300 1234567 and numbers from other countries */
+const goodPhone=v=>{const d=v.replace(/\D/g,'').replace(/^00/,'');return /^03\d{9}$/.test(d)||/^923\d{9}$/.test(d)||(/^\s*(\+|00)/.test(v)&&!d.startsWith('92')&&d.length>=9&&d.length<=15)};
+const setErr=(sel,msg)=>{const f=$(sel);f.classList.toggle('bad',!!msg);f.parentNode.querySelector('.err').textContent=msg};
+['#cName','#cPhone','#cCity','#cAddr'].forEach(s=>$(s).addEventListener('input',()=>setErr(s,'')));
+/* every order is also kept in the database, see admin.html */
+async function saveOrder(i,lines){
+  if(!dbOn)return;
+  const items=lines.map(([id,q])=>({name:byId(id).name,qty:q,price:byId(id).price}));
+  const body=JSON.stringify({order_no:i.no,name:i.name,phone:i.phone,city:i.city,address:i.addr,note:i.note,items,total:items.reduce((s,x)=>s+x.qty*x.price,0)});
+  for(let n=0;n<3;n++){
+    try{const x=await fetch(CONFIG.dbUrl+'/rest/v1/orders',{method:'POST',keepalive:true,headers:{...dbHead,Prefer:'return=minimal'},body});if(x.ok||x.status===409)return;if(x.status<500){console.warn('Order not saved',x.status);return}}catch(e){console.warn('Order not saved',e)}
+    await new Promise(r=>setTimeout(r,2000*(n+1)));
+  }
+}
+$('#coForm').addEventListener('submit',e=>{e.preventDefault();
+  const i={};for(const k in CF)i[k]=$(CF[k]).value.trim();
+  const errs=[['#cName',i.name.length<2&&'Please write your name.'],['#cPhone',!goodPhone(i.phone)&&'Please write a correct number, like 0300 1234567.'],['#cCity',i.city.length<2&&'Please write your city.'],['#cAddr',i.addr.length<5&&'Please write your complete address.']];
+  errs.forEach(([s,m])=>setErr(s,m||''));
+  const first=errs.find(x=>x[1]);if(first){$(first[0]).focus();return}
+  try{localStorage.setItem('flairy-info',JSON.stringify({name:i.name,phone:i.phone,city:i.city,addr:i.addr}))}catch(e){}
+  i.no='FS-'+(Date.now().toString(36).slice(-6)+Math.random().toString(36).slice(2,4).padEnd(2,'0')).toUpperCase();
+  saveOrder(i,coLines);
+  const url=waLink(orderMsg(coLines.map(([id,q])=>[byId(id),q]),i));
+  $('#coAgain').href=url;$('#coMain').hidden=true;$('#coDone').hidden=false;$('#co .box').scrollTop=0;
+  if(coFromCart){cart={};save();renderCart()}
+  $('#cNote').value='';
+  if(!window.open(url,'_blank'))location.href=url;
+});
 
 /* quick view */
 let qvId=null,qvQ=1;
-function setQVwa(){const p=byId(qvId);$('#qvQty').textContent=qvQ;$('#qvWa').href=waLink(orderMsg([[p,qvQ]]))}
+function setQVwa(){const p=byId(qvId);$('#qvQty').textContent=qvQ;$('#qvPrice').textContent=fmt(p.price*qvQ);$('#qvOld').textContent=fmt(p.old*qvQ)}
 function openQV(id){const p=byId(id);qvId=id;qvQ=1;$('#qvImg').src=p.img;$('#qvName').textContent=p.name;$('#qvType').textContent=p.type;$('#qvDesc').textContent=p.desc;$('#qvPrice').textContent=fmt(p.price);$('#qvOld').textContent=fmt(p.old);$('#qvOff').textContent='-'+off(p);setQVwa();$('#qv').classList.add('open')}
 $('#qvMinus').onclick=()=>{qvQ=Math.max(1,qvQ-1);setQVwa()};$('#qvPlus').onclick=()=>{qvQ++;setQVwa()};
+$('#qvBuy').onclick=()=>openCheckout([[qvId,qvQ]],false);
 $('#qvAdd').onclick=()=>{addToCart(qvId,qvQ);$('#qv').classList.remove('open');setTimeout(openCart,300)};
 document.querySelectorAll('.modal').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))m.classList.remove('open')})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();closeBot();document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));closeCart()}});
@@ -954,6 +1069,7 @@ mm.addEventListener('click',e=>{if(e.target===mm||e.target.closest('a,#menuX'))c
 /* ---------- sale list + popup pictures ---------- */
 $('#saleList').innerHTML=PRODUCTS.map(p=>`<button data-qv="${p.id}">${p.name}<b>${fmt(p.price)}</b><s>${fmt(p.old)}</s></button>`).join('');
 function openPromo(){
+  if(shopping||Object.keys(cart).length)return;
   $('#promoGrid').innerHTML=PRODUCTS.map(p=>`<button class="promo-item" data-qv="${p.id}" data-close><img src="${p.img}" alt="${p.name}" decoding="async"><b>${p.name}</b><span>${fmt(p.price)}<s>${fmt(p.old)}</s></span></button>`).join('');
   if(!document.querySelector('.modal.open,.drawer.open,.mmenu.open,.bot.open')&&!$('#feedback').contains(document.activeElement))$('#promo').classList.add('open');
 }
@@ -971,8 +1087,18 @@ function showReviews(){
 showReviews();
 if(dbOn){
   $('#fbNote').textContent='Your review will appear on this page.';
-  fetch(CONFIG.dbUrl+'/rest/v1/feedback?select=name,city,perfume,stars,text:message&order=created_at.desc&limit=30',{headers:dbHead})
-    .then(x=>x.ok?x.json():Promise.reject(x.status)).then(d=>{reviews=[...d,...reviews];showReviews()}).catch(e=>console.warn('Reviews could not load',e));
+  loadReviews();
+  /* new reviews from other customers appear without refreshing the page */
+  let fbSeen=false;new IntersectionObserver(es=>{fbSeen=es[0].isIntersecting;if(fbSeen)loadReviews()}).observe($('#feedback'));
+  setInterval(()=>{if(fbSeen&&!document.hidden)loadReviews()},20000);
+}
+async function loadReviews(){
+  try{
+    const x=await fetch(CONFIG.dbUrl+'/rest/v1/feedback?select=name,city,perfume,stars,text:message&order=created_at.desc&limit=100',{headers:dbHead,cache:'no-store'});
+    if(!x.ok)throw x.status;
+    const next=[...await x.json(),...FEEDBACK];
+    if(JSON.stringify(next)!==JSON.stringify(reviews)){reviews=next;showReviews()}
+  }catch(e){console.warn('Reviews could not load',e)}
 }
 $('#fbProd').innerHTML=PRODUCTS.map(p=>`<option>${p.name}</option>`).join('');
 let fbBusy=false;
@@ -989,9 +1115,10 @@ $('#fbForm').addEventListener('submit',async e=>{e.preventDefault();if(fbBusy)re
   fbBusy=true;note.textContent='Posting your review…';
   try{
     const x=await fetch(CONFIG.dbUrl+'/rest/v1/feedback',{method:'POST',headers:{...dbHead,Prefer:'return=minimal'},body:JSON.stringify({name:f.name,city:f.city,perfume:f.perfume,stars:f.stars,message:f.text})});
+    if(x.status===409){note.textContent='This review is already on the page. Thank you.';fbBusy=false;return}
     if(!x.ok)throw x.status;
-    reviews.unshift(f);showReviews();e.target.reset();note.textContent='Thank you. Your review is now on the page.';
-    $('#fbList').scrollIntoView({block:'center'});
+    reviews.unshift(f);showReviews();loadReviews();e.target.reset();note.textContent='Thank you. Your review is now on the page.';
+    $('#fbList').scrollTo({top:0,left:0});$('#fbList').scrollIntoView({block:'center'});
   }catch(err){console.warn(err);note.textContent='Your review could not be posted. Check your internet and press the button again.'}
   fbBusy=false;
 });
@@ -1047,7 +1174,7 @@ function detect(text){
 }
 function addMsg(html,who='b'){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=html;botLog.appendChild(d);botLog.scrollTop=botLog.scrollHeight;return d}
 function addCard(p){const d=document.createElement('div');d.className='pcard';
-  d.innerHTML=`<img src="${p.img}" alt="${p.name}" data-qv="${p.id}"><div><h6>${p.name}</h6><div class="t">${p.type}</div><div class="pr"><b>${fmt(p.price)}</b><s>${fmt(p.old)}</s></div><div class="ac"><button data-add="${p.id}">+ Cart</button><a target="_blank" rel="noopener" href="${waLink(orderMsg([[p,1]]))}">WhatsApp Order</a></div></div>`;
+  d.innerHTML=`<img src="${p.img}" alt="${p.name}" data-qv="${p.id}"><div><h6>${p.name}</h6><div class="t">${p.type}</div><div class="pr"><b>${fmt(p.price)}</b><s>${fmt(p.old)}</s></div><div class="ac"><button data-add="${p.id}">+ Cart</button><button class="buy" data-buy="${p.id}">Buy Now</button></div></div>`;
   botLog.appendChild(d);botLog.scrollTop=botLog.scrollHeight}
 function chips(list){botChips.innerHTML='';list.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>send(c);botChips.appendChild(b)})}
 const waBtn=(txt='Chat on WhatsApp')=>`<br><a class="wa-cta" target="_blank" rel="noopener" href="${waLink(ASK_MSG)}">💬 ${txt}</a>`;
@@ -1091,7 +1218,7 @@ function reply(text){
         case 'all': out.push("Here is our full collection, all on December Sale:"); cards=PRODUCTS.slice(); break;
         case 'recommend': out.push("Happy to help. Who is the perfume for? For him, for her, or a gift?"); next=['For him','For her','Unisex','Gift ideas']; break;
         case 'notes': out.push("Each one has its own character. Flora by Momina is soft and rosy, Beckham is warm and confident, Janam Sports is fresh and energetic, Royal Escape is graceful, and Askim is warm and elegant. Which one would you like to see?"); next=PRODUCTS.map(p=>p.name); break;
-        case 'order': out.push(`Ordering is easy:<br>1. Choose a perfume and tap <b>Add to Cart</b> or <b>WhatsApp Order</b>.<br>2. Your order message is written for you. Just press <b>Send</b>.<br>3. Our team confirms on WhatsApp and delivers to your home 🚚`+waBtn('Order on WhatsApp')); break;
+        case 'order': out.push(`Ordering is easy:<br>1. Choose a perfume and tap <b>Add to Cart</b> or <b>Buy Now</b>.<br>2. Fill in your name, WhatsApp number and address, then press <b>Send</b> in WhatsApp.<br>3. Our team confirms on WhatsApp and delivers to your home 🚚`+waBtn('Order on WhatsApp')); break;
       }}
     if(!out.length)out.push(priceLine);
   }
@@ -1122,7 +1249,7 @@ tick();setInterval(tick,1000);
 /* ---------- toasts ---------- */
 const TOASTS=[
   ...PRODUCTS.map(p=>[p.name+' · '+fmt(p.price),`December Sale price, was ${fmt(p.old)}. Tap to view.`,p.id]),
-  ['Order in one tap','Send your cart straight to us on WhatsApp.','janam-sport'],
+  ['Easy to order','Fill in your address once and send it on WhatsApp.','janam-sport'],
   ['A gift they will remember','Every bottle comes in its Flairy tube.','flora'],
 ];
 let ti=0,toastTimer;
